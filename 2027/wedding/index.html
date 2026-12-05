@@ -2912,7 +2912,20 @@ function csvParse(text) {
 const phead = () => { const h = $('#printhead'); if (h) { const hd = (VIEWS[ROUTE.name] && VIEWS[ROUTE.name].head) ? VIEWS[ROUTE.name].head(...ROUTE.args) : { t: '' }; h.innerHTML = `<div class="ph1">${esc(coupleHead())}</div><div class="ph2">${hd.t.replace(/<[^>]+>/g, '')}${S.wed.venue ? ' · ' + esc(venueLine()) : ''}</div>`; } };
 function printNow(title) { phead(); if (title) { const h = $('#printhead .ph2'); if (h) h.textContent = title + (S.wed.venue ? ' · ' + venueLine() : ''); } setTimeout(() => window.print(), 60); }
 ACT.print = a => printNow(a && a.dataset ? a.dataset.title : '');
-function photoResize(file, maxPx = 900, q = .78) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const img = new Image(); img.onerror = rej; img.onload = () => { const k = Math.min(1, maxPx / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }; img.src = fr.result; }; fr.readAsDataURL(file); }); }
+/* robust photo downscale (big phone photos used to come out BLACK on some Android phones): createImageBitmap with resize when available, stepwise halving, white background under the JPEG, black-canvas check with fallbacks */
+async function ppScale(file, max = 1000, q = .8) {
+  const blank = cv => { try { const g = cv.getContext('2d'), s = Math.min(16, cv.width), t = Math.min(16, cv.height), d = g.getImageData(Math.floor(cv.width / 2 - s / 2), Math.floor(cv.height / 2 - t / 2), s, t).data; let sum = 0; for (let i = 0; i < d.length; i += 4) sum += d[i] + d[i + 1] + d[i + 2]; return sum < 30; } catch (e) { return false; } };
+  const draw = (src, sw, sh) => { const k = Math.min(1, max / Math.max(sw, sh)), tw = Math.max(1, Math.round(sw * k)), th = Math.max(1, Math.round(sh * k)); let w = sw, h = sh, cur = src;
+    while (w / 2 >= tw && h / 2 >= th) { const c = document.createElement('canvas'); c.width = Math.round(w / 2); c.height = Math.round(h / 2); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cur, 0, 0, c.width, c.height); cur = c; w = c.width; h = c.height; }
+    const c = document.createElement('canvas'); c.width = tw; c.height = th; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, tw, th); g.drawImage(cur, 0, 0, tw, th); return c; };
+  let cv = null;
+  try { if (window.createImageBitmap) { const b0 = await createImageBitmap(file), k = Math.min(1, max / Math.max(b0.width, b0.height)); let bm = b0; try { bm = await createImageBitmap(file, { resizeWidth: Math.max(1, Math.round(b0.width * k)), resizeHeight: Math.max(1, Math.round(b0.height * k)), resizeQuality: 'high' }); if (b0.close) b0.close(); } catch (e) {} cv = draw(bm, bm.width, bm.height); if (bm.close) bm.close(); } } catch (e) { cv = null; }
+  if (!cv || blank(cv)) { const url = URL.createObjectURL(file); try { const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image')); i.src = url; }); try { await im.decode(); } catch (e) {} cv = draw(im, im.naturalWidth || im.width, im.naturalHeight || im.height); } finally { URL.revokeObjectURL(url); } }
+  let data = cv.toDataURL('image/jpeg', q);
+  if (blank(cv) && file.size < 1500000) data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
+  return { data, w: cv.width, h: cv.height };
+}
+function photoResize(file, maxPx = 900, q = .78) { return ppScale(file, maxPx, q).then(r => r.data); }
 function photoPick(cb, multiple = true) { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = !!multiple; i.style.display = 'none'; document.body.appendChild(i); i.onchange = async () => { for (const f of [...i.files]) { try { await cb(await photoResize(f)); } catch (e) { toast('That picture could not be read.'); } } i.remove(); }; i.click(); }
 function logAct(n = 1) { if (QUIET) return; const t = TODAY(); S.log[t] = (S.log[t] || 0) + n; }
 /* a simple donut: parts = [{ v, c }] */
@@ -3699,7 +3712,7 @@ XW.ps.del = async id => { delete XW.ps.cache[id]; try { const db = await XW.ps.d
 XW.ps.clearAll = async () => { const ids = Object.keys(XW.ps.cache); XW.ps.cache = {}; try { const db = await XW.ps.db(), st = db.transaction('p', 'readwrite').objectStore('p'); ids.forEach(k => st.delete(k)); } catch (e) {} };
 XW.ps.url = p => XW.ps.cache[p.id] || p.d || '';
 XW.ps.onReady = f => { if (XW.ps.ready) f(); else XW.ps.cbs.push(f); };
-XW.downscale = (file, max = 1000, q = .8) => new Promise((res, rej) => { const url = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k)), cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); URL.revokeObjectURL(url); res({ data: cv.toDataURL('image/jpeg', q), w, h }); }; im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); }; im.src = url; });
+XW.downscale = (file, max = 1000, q = .8) => ppScale(file, max, q);
 setTimeout(() => XW.ps.load().then(() => { try { if (['overview', 'today', 'aesthetic'].includes(ROUTE.name) && !$('#modal.on')) render(true); } catch (e) {} }), 0);
 
 /* ───────── hooks for the core (every one optional; the core calls them defensively) ─────────
