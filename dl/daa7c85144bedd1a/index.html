@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Lifestyle Planner · Start Here · PixalPetalCo</title>
+<meta name="description" content="Video guide and quick start for the 2027 Lifestyle Planner by PixalPetalCo.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F5EEE2">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-600-italic.woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(assets/fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:600;font-display:swap;src:url(assets/fonts/playfair-display-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(assets/fonts/caveat-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#F5EEE2;--card:#FFFCF7;--line:#E0D0BA;--ink:#3A2A1F;--mute:#6B5A4B;--wal:#4A3628;--car:#8A5A33;--cam:#C4A484;--clay:#B7654A;--wine:#6B1E3B;--oat:#EADFCF;--sage:#7F8A63}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:var(--clay);font-weight:600}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+/* sticky mini menu */
+.nav{position:sticky;top:0;z-index:20;background:rgba(245,238,226,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navin{display:flex;gap:6px;overflow-x:auto;max-width:720px;margin:0 auto;padding:9px 20px;scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
+.navin a{flex:none;font:600 14px/1 Inter,sans-serif;color:var(--wal);text-decoration:none;padding:10px 14px;border-radius:99px;background:var(--oat)}
+.navin a:active{background:var(--cam)}
+/* hero */
+.hero{padding:30px 0 6px}
+.eb{font:700 12px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--car);text-transform:uppercase}
+h1{font:italic 600 clamp(40px,10.5vw,58px)/1.04 'Playfair Display',Georgia,serif;color:var(--wal);margin:12px 0 14px;letter-spacing:-.01em}
+h1 em{color:var(--wine);font-style:italic}
+.lead{font-size:18px;color:var(--mute);margin:0;max-width:34em}
+/* sections */
+section{padding:30px 0 4px;scroll-margin-top:56px}
+.tag{display:inline-block;background:var(--wal);color:#fff;font:700 13px/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:11px 18px 11px 20px;border-radius:0 14px 14px 0;margin:0 0 14px -20px}
+.ttl{font:italic 600 clamp(28px,7.4vw,36px)/1.14 'Playfair Display',Georgia,serif;color:var(--car);margin:0 0 12px}
+p{margin:10px 0}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+.card h4{margin:0 0 4px;font:700 17px/1.3 Inter,sans-serif;color:var(--wal)}
+.card p{margin:4px 0;color:var(--mute);font-size:16px}
+small,.small{color:var(--mute);font-size:14px}
+u{text-decoration:none;font-weight:700;color:var(--wal);background:var(--oat);padding:1px 7px;border-radius:7px;white-space:nowrap}
+/* video */
+.vid{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(74,54,40,.14)}
+video{display:block;width:100%;aspect-ratio:1/1;border-radius:14px;background:#2d211a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{font:600 14px/1 Inter,sans-serif;color:var(--wal);background:var(--oat);border:1.5px solid var(--line);border-radius:99px;padding:11px 14px;cursor:pointer}
+.chip b{font-weight:600;color:var(--car);margin-left:6px;opacity:.85}
+.chip.on{background:var(--wal);border-color:var(--wal);color:#fff}
+.chip.on b{color:var(--cam)}
+.note{font-size:15px;color:var(--mute);margin:8px 0 0}
+/* files */
+.pick{position:relative;border:2px dashed var(--clay);border-radius:20px;padding:20px 12px 6px;margin:18px 0 14px;background:rgba(183,101,74,.05)}
+.pk{position:absolute;top:-13px;left:18px;background:var(--bg);padding:0 10px;color:var(--clay);font:700 12px/22px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.file{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;margin:0 0 10px}
+.file strong{display:block;font-size:18px;line-height:1.25;color:var(--wal)}
+.file small{display:block;line-height:1.35}
+.lp{background:var(--wal);color:#fff;border-radius:9px;padding:9px 11px;font:700 15px/1 Inter,sans-serif;letter-spacing:.03em}
+.pick .file{margin-bottom:12px}
+a.file{color:inherit;text-decoration:none;font-weight:400}
+.go{cursor:pointer;grid-template-columns:auto 1fr;transition:border-color .2s,background .2s,box-shadow .2s}
+.go:hover{border-color:var(--clay)}
+.go:active{background:#FBF0E6}
+.info{grid-template-columns:auto 1fr}
+.bt{grid-column:1/-1;text-align:center;background:var(--clay);color:#fff;border-radius:99px;padding:14px 18px;font:700 16px/1 Inter,sans-serif;letter-spacing:.02em;font-style:normal;box-shadow:0 4px 10px rgba(183,101,74,.28)}
+@media(min-width:560px){.go{grid-template-columns:auto 1fr auto}.bt{grid-column:auto;padding:13px 22px}}
+.tip{margin:12px 0 0;font-size:15px;color:var(--mute)}
+.fmsg{margin:12px 0;padding:13px 15px;border-radius:14px;font-size:16px;line-height:1.5;background:#EEF1E2;border:1.5px solid #C9D3B0;color:var(--wal)}
+.fmsg.warn{background:#FBF0E6;border-color:#E3C3AE}
+.fmsg a{color:var(--clay);font-weight:700}
+.go.busy{opacity:.7;pointer-events:none}
+/* numbered steps */
+.steps{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 14px 64px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--wal);color:#fff;font:700 16px/34px Inter,sans-serif;text-align:center}
+.steps b{display:block;font-size:18px;line-height:1.3;color:var(--wal);margin-bottom:2px}
+.steps span{color:var(--mute);font-size:16px;display:block}
+.stps{counter-reset:s;margin:12px 0}
+.stp{counter-increment:s;margin:10px 0}
+.stp summary{padding:14px 56px 14px 64px;font-weight:400}
+.stp summary::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--wal);color:#fff;font:700 16px/34px Inter,sans-serif;text-align:center}
+.stp summary>b{display:block;font-size:18px;line-height:1.3;color:var(--wal);margin-bottom:2px}
+.stp summary>span{display:block;color:var(--mute);font-size:16px;font-weight:400}
+.stp .more{padding:0 18px 14px 64px;border-top:1px dashed var(--line);margin:0 0 0 0}
+.stp .more p{margin:10px 0 0;padding:0;color:var(--mute);font-size:16px}
+.cols{display:grid;gap:0 14px}
+@media(min-width:640px){.cols{grid-template-columns:1fr 1fr}}
+/* tap to travel rows */
+.how{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.k{flex:none;min-width:104px;text-align:left;color:var(--clay);font:700 13px/1.3 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:2px 0 2px 12px;border-left:4px solid var(--clay)}
+.how p{margin:1px 0 0;font-size:17px}
+/* gallery */
+.railh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 0 6px}
+.railh h4{margin:0;font:700 13px/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--car)}
+.railwrap{position:relative}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:4px 20px 16px;margin:0 -20px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--cam) transparent}
+.sl{flex:0 0 min(88%,540px);scroll-snap-align:start;margin:0}
+.sl img,.three img{border-radius:12px;border:1.5px solid var(--line);background:#fff;box-shadow:0 8px 22px rgba(74,54,40,.13);cursor:zoom-in}
+figcaption{font-size:15px;line-height:1.4;color:var(--mute);margin-top:9px}
+figcaption b{color:var(--wal);display:block;font-size:16px}
+.rb{display:none;position:absolute;top:38%;width:44px;height:44px;border-radius:50%;border:0;background:var(--wal);color:#fff;font:600 26px/44px Inter,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0}
+.rb.prev{left:-6px}.rb.next{right:-6px}
+@media(hover:hover) and (min-width:760px){.rb{display:block}.rb.prev{left:-24px}.rb.next{right:-24px}}
+.three{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:14px -20px 4px;padding:4px 20px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--cam) transparent}
+.three figure{flex:0 0 76%;scroll-snap-align:start;margin:0}
+.hintm{margin:0 0 6px}
+@media(min-width:640px){.three{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:14px 0;padding:0}.three figure{flex:none}.hintm{display:none}}
+/* stickers */
+.collage{border-radius:16px;border:1.5px solid var(--line);width:100%;margin:6px 0 2px;box-shadow:0 8px 22px rgba(74,54,40,.1)}
+.folders{margin:14px 0 4px}
+.fold{margin:8px 0;border-radius:13px;background:#fff}
+.fold summary{display:block;padding:12px 52px 12px 14px;font-size:16px}
+.fold summary b{display:block}
+.fold summary i{display:inline-block;margin-top:6px}
+.fold .inc{padding:0 14px 14px;border-top:1px dashed var(--line);color:var(--mute);font-size:15px;line-height:1.6}
+.fold .inc p{margin:10px 0 0;padding:0;font-size:15px;color:var(--mute)}
+.fold .inc ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.fold .inc li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--oat);padding:3px 0}
+.fold .inc li span{min-width:0}
+.fold .inc li b{flex:none;white-space:nowrap;color:var(--wal)}
+.folders b{color:var(--wal);font-size:16px;word-break:break-word}
+.folders i{font:700 12px/1 Inter,sans-serif;letter-spacing:.06em;font-style:normal;color:var(--clay);background:var(--oat);border-radius:8px;padding:6px 9px;white-space:nowrap}
+/* checklist */
+.ck{list-style:none;padding:0;margin:12px 0}
+.ck li{margin:10px 0}
+.ck label{position:relative;display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:background .2s,border-color .2s}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.bx{flex:none;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--cam);background:#fff;position:relative}
+.ck input:checked+.bx{background:var(--clay);border-color:var(--clay)}
+.ck input:checked+.bx::after{content:"";position:absolute;left:10px;top:5px;width:8px;height:15px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:rotate(42deg)}
+.ck input:focus-visible+.bx{outline:3px solid var(--clay);outline-offset:3px}
+.ck li.on label{background:#FBF0E6;border-color:var(--clay)}
+.ck b{display:block;font-size:18px;line-height:1.3;color:var(--wal)}
+.ck small{display:block;line-height:1.35}
+.prog{display:flex;align-items:center;gap:12px;margin:16px 0 6px}
+.bar{flex:1;height:12px;background:var(--oat);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--clay);border-radius:99px;transition:width .35s}
+#pt{font:700 14px/1 Inter,sans-serif;color:var(--wal);white-space:nowrap}
+.done{background:var(--wal);color:#fff;border-radius:16px;padding:14px 18px;font:italic 600 22px/1.3 'Playfair Display',Georgia,serif;margin:12px 0}
+.lnk{background:none;border:0;color:var(--mute);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+/* pen colours */
+.pen{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:560px){.pen{grid-template-columns:repeat(3,1fr)}}
+.sw{display:flex;gap:11px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.sw i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.sw span{display:block;font-weight:700;font-size:15px;line-height:1.25;color:var(--wal)}
+.sw em{display:block;font:600 13px/1.2 Inter,sans-serif;font-style:normal;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:22px;white-space:nowrap;transform:translate(-50%,20px);background:var(--wal);color:#fff;font:600 15px/1 Inter,sans-serif;padding:13px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* faq */
+details{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin:10px 0}
+summary{list-style:none;cursor:pointer;padding:15px 48px 15px 18px;font-weight:700;font-size:17px;line-height:1.35;color:var(--wal);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:var(--oat);color:var(--wal);text-align:center;font:700 20px/29px Inter,sans-serif}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;padding:0 18px 16px;color:var(--mute);font-size:16px}
+/* help + review */
+.help{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;margin:14px 0;box-shadow:0 10px 26px rgba(74,54,40,.1)}
+.help h3{font:italic 600 36px/1.1 'Playfair Display',Georgia,serif;color:var(--car);margin:0 0 8px}
+.help p{margin:6px auto;max-width:28em}
+.help .big{font-weight:700;font-size:19px;color:var(--wal)}
+.path{display:inline-block;background:var(--oat);border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px;color:var(--wal);margin:8px 0;text-decoration:none}
+.sig{font:700 38px/1 Caveat,cursive;color:var(--car);margin:12px 0 0}
+.sig2{font:700 12px/1 Inter,sans-serif;letter-spacing:.16em;color:var(--wal);margin:4px 0 0;text-transform:uppercase}
+footer{margin-top:34px;padding:26px 0 44px;border-top:1px solid var(--line);text-align:center}
+.pill{display:inline-block;background:var(--oat);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:700 12px/1 Inter,sans-serif;letter-spacing:.16em}
+footer p{font-size:14px;color:var(--mute);max-width:34em;margin:12px auto 0}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(36,26,19,.94);overflow:auto;-webkit-overflow-scrolling:touch}
+.lb img{width:clamp(1100px,98vw,1400px);max-width:none;margin:66px auto 40px;border-radius:8px;background:#fff}
+.lb .x{position:fixed;top:12px;right:12px;z-index:2;background:#fff;color:var(--wal);border:0;border-radius:99px;padding:12px 18px;font:700 15px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.lb .hint{position:fixed;top:20px;left:16px;color:#E7DFD2;font:600 13px/1 Inter,sans-serif;letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections"><div class="navin">
+<a href="#files">Files</a><a href="#watch">Video</a><a href="#import">Import</a><a href="#travel">Travel</a><a href="#weeks">Weeks</a><a href="#stickers">Stickers</a><a href="#ten">10 min</a><a href="#faq">FAQ</a><a href="#help">Help</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="eb">PixalPetalCo · Start here</div>
+<h1>Your 2027 <em>Lifestyle</em> Planner</h1>
+<p class="lead">Welcome, and thank you! Your planner is right below: tap <b>Download PDF</b>. Then watch the short video and follow the steps. There is nothing to sign up for.</p>
+<p class="tip">Tip: the round buttons at the top jump to any part of this page. Anything with a <b>+</b> or a button opens when you tap it.</p>
+</div></header>
+
+<main>
+
+<section id="files"><div class="wrap">
+<h2 class="tag">Your 4 files</h2>
+<h3 class="ttl">Get your planner</h3>
+<p class="small">Tap <b>Download PDF</b> on the planner you will use. You only need one of the two.</p>
+<div class="pick"><span class="pk">Pick one</span>
+<a class="file go" href="https://www.etsy.com/your/purchases" data-f="LP-1-Sunday-2027.pdf" data-t="application/pdf"><b class="lp">LP-1</b><span class="tx"><strong>Sunday planner</strong><small>PDF · 9.3 MB · Weeks start on Sunday</small></span><i class="bt">Download PDF</i></a>
+<a class="file go" href="https://www.etsy.com/your/purchases" data-f="LP-2-Monday-2027.pdf" data-t="application/pdf"><b class="lp">LP-2</b><span class="tx"><strong>Monday planner</strong><small>PDF · 9.2 MB · Weeks start on Monday</small></span><i class="bt">Download PDF</i></a>
+</div>
+<a class="file go" href="https://www.etsy.com/your/purchases" data-f="LP-3-Stickers.zip" data-t="application/zip"><b class="lp">LP-3</b><span class="tx"><strong>Widgets + stickers</strong><small>ZIP · 3.8 MB · Inserts, widgets and 400+ stickers</small></span><i class="bt">Download ZIP</i></a>
+<a class="file go" href="https://www.etsy.com/your/purchases" data-f="LP-4-Start-Here.pdf" data-t="application/pdf"><b class="lp">LP-4</b><span class="tx"><strong>Start guide</strong><small>PDF · 4.0 MB · The guide that has the QR code</small></span><i class="bt">Download PDF</i></a>
+<p class="fmsg" id="fmsg" role="status" aria-live="polite" hidden></p>
+<p class="small">The file is saved to your device, usually in Downloads. On iPad or iPhone: open it from the download icon in Safari, tap Share, then <b>Open in GoodNotes</b> (or <b>Save to Files</b>). On Android: tap the download notice. For personal use only. Please do not share this page or the files.</p>
+</div></section>
+
+<section id="watch"><div class="wrap">
+<h2 class="tag">Watch · about 80 seconds</h2>
+<div class="vid">
+<video id="v" controls playsinline preload="metadata" poster="assets/video3-poster.jpg" aria-label="Setup video for the 2027 Lifestyle Planner">
+<source src="assets/lifestyle-setup-guide.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="assets/lifestyle-setup-guide.mp4">Open it here</a>.
+</video>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Jump to a part of the video">
+<button type="button" class="chip" data-t="4">Get your file <b>0:04</b></button>
+<button type="button" class="chip" data-t="17.4">Tap to travel <b>0:17</b></button>
+<button type="button" class="chip" data-t="31.5">Week layouts <b>0:31</b></button>
+<button type="button" class="chip" data-t="42.6">Widgets &amp; stickers <b>0:42</b></button>
+<button type="button" class="chip" data-t="58">First 10 minutes <b>0:58</b></button>
+<button type="button" class="chip" data-t="70.2">Need help <b>1:10</b></button>
+</div>
+<p class="note">Every step is written on the screen, so sound is optional. Video not playing? <a href="assets/lifestyle-setup-guide.mp4">Open it directly</a>.</p>
+</div></section>
+
+
+<section id="import"><div class="wrap">
+<h2 class="tag">Step 1 · Get your file</h2>
+<h3 class="ttl">Import it into your PDF app</h3>
+<p class="small">Tap a step to open more help.</p>
+<div class="stps">
+<details class="stp"><summary><b>Get your file</b><span>Tap <u>Download PDF</u> on <b>LP-1</b> or <b>LP-2</b> in <b>Your 4 files</b> above, then choose <u>Save to Files</u>.</span></summary>
+<div class="more"><p>On an iPad or iPhone: open the file from the download icon in Safari, tap the <u>Share</u> icon, then <u>Open in GoodNotes</u> (or <u>Save to Files</u>).</p><p>On Android: the PDF is saved to your Downloads. Tap the notification, or open it from the Files app with your PDF or notes app.</p><p>Prefer Etsy? The same files wait in <u>Purchases and reviews</u> on Etsy: find this order and tap <u>Download files</u>.</p></div></details>
+<details class="stp"><summary><b>Import</b><span>Open GoodNotes, tap <u>+</u>, then <u>Import</u>, and choose the PDF. It opens as a notebook with every page.</span></summary>
+<div class="more"><p>In GoodNotes, tap <u>+</u> on the Documents screen, choose <u>Import</u>, then pick the PDF from the Files app.</p><p>Give it a few seconds. The planner is a big file (about 9 MB, 791 pages) and needs a moment to open.</p><p>Using another app? Use its Import or Open option, then tap a month tab to check that links work.</p></div></details>
+<details class="stp"><summary><b>Open</b><span>Tap the new notebook. You start on the cover: tap <u>OPEN THE DASHBOARD</u>.</span></summary>
+<div class="more"><p>The first page is the cover. Tap <u>OPEN THE DASHBOARD</u>, then tap a month tab such as <u>JAN</u>.</p><p>Turn your tablet sideways (landscape) for the best view.</p><p>Every tab, pill and date is a link, so it is easy to find your way: the bottom bar always has <u>HOME</u>.</p></div></details>
+</div>
+<div class="cols">
+<div class="card"><h4>Using GoodNotes</h4><p>The planner is designed around GoodNotes. It supports PDF links, and its outline panel lists every page so you can jump anywhere.</p></div>
+<div class="card"><h4>Using another app?</h4><p>Notability, Noteful, Xodo or Samsung Notes: import the PDF the way you normally do, then tap a month tab to test. Most apps follow PDF links in view mode. On a laptop, any PDF viewer works and links open with a click.</p></div>
+</div>
+</div></section>
+
+<section id="travel"><div class="wrap">
+<h2 class="tag">Step 2 · Tap to travel</h2>
+<h3 class="ttl">Every tab, pill and date is a link</h3>
+<div class="how"><span class="k">JAN – DEC</span><p>The month tabs along the top jump straight to that month.</p></div>
+<div class="how"><span class="k">Dates</span><p>Tap a date on the month calendar to open that day.</p></div>
+<div class="how"><span class="k">WEEK</span><p>Opens the whole week. The A · B · C switcher changes its layout.</p></div>
+<div class="how"><span class="k">Bottom bar</span><p>HOME, YEAR, MONTH, WEEK, DAY, NOTES and INDEX sit at the bottom of every page.</p></div>
+<p>Lost? Open your app’s outline panel. It lists every page.</p>
+<div class="railh"><h4>A look inside</h4><small>Swipe · tap a page to enlarge</small></div>
+<div class="railwrap">
+<div class="rail" id="rail">
+<figure class="sl"><img src="assets/p-cover.jpg" width="1400" height="978" alt="Planner cover with the Open the dashboard button" loading="lazy"><figcaption><b>The cover</b>Tap OPEN THE DASHBOARD to begin.</figcaption></figure>
+<figure class="sl"><img src="assets/p-dash.jpg" width="1400" height="978" alt="Dashboard with twelve quick links" loading="lazy"><figcaption><b>Dashboard</b>Twelve quick links and template shortcuts.</figcaption></figure>
+<figure class="sl"><img src="assets/p-goals.jpg" width="1400" height="978" alt="Goals page" loading="lazy"><figcaption><b>Goals</b>Your word of the year, a vision board and three big goals.</figcaption></figure>
+<figure class="sl"><img src="assets/p-m0-ov.jpg" width="1400" height="978" alt="January command page" loading="lazy"><figcaption><b>Month command page</b>Two goals, mini calendar, finance snapshot, widget zone and habit tracker.</figcaption></figure>
+<figure class="sl"><img src="assets/p-m0-cal.jpg" width="1400" height="978" alt="January month calendar" loading="lazy"><figcaption><b>Month calendar</b>Tap any date to open that day.</figcaption></figure>
+<figure class="sl"><img src="assets/p-d-0-4.jpg" width="1400" height="978" alt="Daily page" loading="lazy"><figcaption><b>Day page</b>Top 3, time blocks, mood, water and an evening review.</figcaption></figure>
+<figure class="sl"><img src="assets/p-lib.jpg" width="1400" height="978" alt="Template library" loading="lazy"><figcaption><b>Template library</b>69 templates in 12 sections, one tap away.</figcaption></figure>
+<figure class="sl"><img src="assets/p-ex-1.jpg" width="1400" height="978" alt="Example page" loading="lazy"><figcaption><b>Examples</b>Ten filled-in days to show how it can look.</figcaption></figure>
+<figure class="sl"><img src="assets/p-year.jpg" width="1400" height="978" alt="Year overview" loading="lazy"><figcaption><b>Year at a glance</b>All twelve months on one page.</figcaption></figure>
+</div>
+<button type="button" class="rb prev" aria-label="Previous page">&#8249;</button><button type="button" class="rb next" aria-label="Next page">&#8250;</button>
+</div>
+</div></section>
+
+<section id="weeks"><div class="wrap">
+<h2 class="tag">Step 3 · Pick a week layout</h2>
+<h3 class="ttl">Every week comes in 3 layouts</h3>
+<p>Use the <u>A</u> <u>B</u> <u>C</u> switcher at the top of any week page. Choose the one you like. You can change it any time.</p>
+<p class="small hintm">Swipe to compare. Tap a page to enlarge.</p>
+<div class="three">
+<figure><img src="assets/p-wA-1.jpg" width="1400" height="978" alt="Week layout A, classic" loading="lazy"><figcaption><b>A · Classic</b>Seven columns</figcaption></figure>
+<figure><img src="assets/p-wB-1.jpg" width="1400" height="978" alt="Week layout B, checklist" loading="lazy"><figcaption><b>B · Checklist</b>Tasks first</figcaption></figure>
+<figure><img src="assets/p-wC-1.jpg" width="1400" height="978" alt="Week layout C, focus" loading="lazy"><figcaption><b>C · Focus</b>One clear focus</figcaption></figure>
+</div>
+</div></section>
+
+<section id="stickers"><div class="wrap">
+<h2 class="tag">Step 4 · Widgets &amp; stickers</h2>
+<h3 class="ttl">Make every page yours</h3>
+<img class="collage" src="assets/stickers.jpg" width="1200" height="760" alt="A small preview of the widgets and stickers in LP-3" loading="lazy">
+<p class="small">A small preview. LP-3 holds the full set.</p>
+<div class="folders">
+<details class="fold"><summary><b>1_Week_Inserts</b><i>24 INSERTS</i></summary><div class="inc"><p>Weekly Menu, Habit Tracker, To Buy List, Self Care, Gratitude, Workout Log, Errands, Family Notes, Work Log, Study Plan, Budget Glance, Water and Mood, Meal Prep, Chores, Goal Check, Reading, Screen Free, Cleaning Zones, Weekly Wins, Top 3 and Brain Dump, Appointments, Plan Next Week, Lined Notes, Dot Grid.</p></div></details>
+<details class="fold"><summary><b>2_Month_Widgets</b><i>12 WIDGETS</i></summary><div class="inc"><p>Mood Month, Water Month, Savings Thermometer, Countdown, Quote of the Month, Gratitude, Steps, Sleep, Spending, Wins, Reading Progress, No Spend Days.</p></div></details>
+<details class="fold"><summary><b>3_Dashboard_Widgets</b><i>12 WIDGETS</i></summary><div class="inc"><p>Water, Mood, Countdown, Daily Quote, Savings Thermometer, Top 3, Habit Streak, Sticky Note, Mini Todo, Word of the Day, One Line Gratitude, Weekly Focus.</p></div></details>
+<details class="fold"><summary><b>4_Stickers</b><i>400+ STICKERS</i></summary><div class="inc"><ul><li><span>Dividers and Arrows</span><b>25</b></li><li><span>Event Labels</span><b>120</b></li><li><span>Highlighters</span><b>12</b></li><li><span>Icon Stickers</span><b>72</b></li><li><span>Month Labels</span><b>36</b></li><li><span>Month Tabs</span><b>24</b></li><li><span>Moods and Badges</span><b>35</b></li><li><span>Number Dots</span><b>62</b></li><li><span>Progress Bars</span><b>10</b></li><li><span>Sticky Notes</span><b>10</b></li><li><span>Washi Tapes</span><b>24</b></li><li><span>Weekday Labels</span><b>21</b></li><li><span>Words</span><b>16</b></li></ul></div></details>
+</div>
+<p class="small">Tap a folder to see what is inside.</p>
+<ol class="steps">
+<li><b>Unzip LP-3 on your iPad</b><span>Open the Files app, then tap the ZIP.</span></li>
+<li><b>Tap + and choose Photos or Files</b><span>Pick a PNG from one of the folders.</span></li>
+<li><b>Drop it on the matching space</b><span>Weeks have 3 bays, the month page has a widget zone and the dashboard has tiles.</span></li>
+<li><b>Pinch to resize, long-press to keep it</b><span>Add it to your Elements tray for one-tap reuse.</span></li>
+</ol>
+</div></section>
+
+<section id="ten"><div class="wrap">
+<h2 class="tag">Step 5 · Your first 10 minutes</h2>
+<h3 class="ttl">Five small things, then you are set</h3>
+<ul class="ck" id="ck">
+<li><label><input type="checkbox" data-k="1"><span class="bx"></span><span><b>Write your word of the year</b><small>On the Goals page</small></span></label></li>
+<li><label><input type="checkbox" data-k="2"><span class="bx"></span><span><b>Fill in January’s Command Page</b><small>Two goals and a mini calendar</small></span></label></li>
+<li><label><input type="checkbox" data-k="3"><span class="bx"></span><span><b>Choose a week layout</b><small>A, B or C: the one you like</small></span></label></li>
+<li><label><input type="checkbox" data-k="4"><span class="bx"></span><span><b>Drop in a widget or sticker</b><small>From the LP-3 folders</small></span></label></li>
+<li><label><input type="checkbox" data-k="5"><span class="bx"></span><span><b>Write today’s top 3</b><small>On today’s day page</small></span></label></li>
+</ul>
+<div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt">0 of 5 done</span></div>
+<p class="done" id="dn" hidden>That is it. Your year is set up. Now just use it, one page at a time.</p>
+<button type="button" class="lnk" id="rs">Start the checklist again</button>
+</div></section>
+
+<section id="pens"><div class="wrap">
+<h2 class="tag">Bonus · Pen colours</h2>
+<h3 class="ttl">Twelve inks that match the planner</h3>
+<p>Tap a colour to copy its code, then paste it into your app’s colour picker. In GoodNotes, tap the pen colour, choose <u>+</u> and enter the code to save it to your palette. Walnut is lovely for writing, caramel for headings and camel for highlights.</p>
+<div class="pen" id="pen"></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2 class="tag">Questions &amp; honest notes</h2>
+<h3 class="ttl">The short answers</h3>
+<details><summary>Do I still need the Etsy download?</summary><p>No. The buttons on this page give you the same files. Use whichever is easier, and keep a copy in your Files app so you can import it again any time.</p></details>
+<details><summary>I tapped Download PDF and nothing happened</summary><p>Give it a few seconds: the file is unlocked on your device first. Then look for the download notice at the top of the screen, or open your Files or Downloads app. Still nothing? Tap the <b>View it here</b> link that appears under the buttons, download the file from your Etsy order, or message me and I will help.</p></details>
+<details><summary>The page says to use my START HERE link</summary><p>These buttons unlock from the QR code inside your START HERE PDF. Scan that QR code again, or tap the link inside the PDF, and the buttons will work. Your files are always available in your Etsy purchases too.</p></details>
+<details><summary>Do I need the Sunday and the Monday planner?</summary><p>No. Choose the one you like. They have the same pages.</p></details>
+<details><summary>A link does not work. What now?</summary><p>Make sure your app is in view mode and supports PDF links, then try a firm tap with your finger. Different apps handle links differently, so test one tab first. If it still does nothing, message me on Etsy and I will help.</p></details>
+<details><summary>Does it need internet?</summary><p>No. The planner works offline. Only this guide page needs a connection.</p></details>
+<details><summary>Can I print it?</summary><p>It is made for screens, not for printing.</p></details>
+<details><summary>Can I share the files with a friend?</summary><p>The files are for your personal use. Please do not share or resell them. A friend is always welcome to find their own copy in my shop.</p></details>
+<details><summary>Honest notes</summary><p>The listing photos are AI-generated mock-ups, and the designs were made with AI-assisted tools. Links are checked inside the PDF files, so there are no broken links. This planner is for your own routines and gives no medical, financial or legal advice. It is a digital download: nothing is shipped.</p></details>
+</div></section>
+
+<section id="help"><div class="wrap">
+<h2 class="tag">Need a hand?</h2>
+<div class="help">
+<h3>Stuck anywhere?</h3>
+<p class="big">Message me on Etsy. I will gladly help.</p>
+<p>If anything does not work for you, please write to me first. Every question is welcome.</p>
+</div>
+<div class="help">
+<h3>A small favour</h3>
+<p>If this planner brightens your days, a short, honest review helps my little shop grow. Thank you so much for being here.</p>
+<a class="path" href="https://www.etsy.com/your/purchases" target="_blank" rel="noopener">Etsy › Purchases and reviews › Leave a review</a>
+<div class="sig">with all my love, Kajal</div>
+<div class="sig2">Founder, PixalPetalCo</div>
+</div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+<span class="pill">PIXALPETALCO</span>
+<p>2027 Lifestyle Planner · A digital download, nothing is shipped. Designed with AI-assisted tools. For personal use: please do not share or resell the files.</p>
+</div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged planner page"><span class="hint">Drag to look around</span><button type="button" class="x">Close ×</button><img alt=""></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+/* video chapters */
+var v=$('#v'),chips=$$('.chip');
+chips.forEach(function(c){c.addEventListener('click',function(){
+ try{v.currentTime=parseFloat(c.dataset.t)}catch(e){}
+ var p=v.play();if(p&&p.catch)p.catch(function(){});
+ var r=v.getBoundingClientRect();if(r.top<60||r.bottom>window.innerHeight)v.scrollIntoView({behavior:'smooth',block:'center'});
+})});
+v.addEventListener('timeupdate',function(){var t=v.currentTime,a=-1;chips.forEach(function(c,i){if(t>=parseFloat(c.dataset.t)-.05)a=i});chips.forEach(function(c,i){c.classList.toggle('on',i===a)})});
+/* gallery arrows */
+var rail=$('#rail');
+function step(d){var s=$('.sl',rail);rail.scrollBy({left:d*(s.getBoundingClientRect().width+14),behavior:'smooth'})}
+$('.rb.prev').addEventListener('click',function(){step(-1)});$('.rb.next').addEventListener('click',function(){step(1)});
+/* lightbox */
+var lb=$('#lb'),li=$('img',lb);
+function closeLb(){lb.hidden=true;li.removeAttribute('src');document.body.style.overflow=''}
+$$('.sl img,.three img').forEach(function(im){im.addEventListener('click',function(){li.src=im.currentSrc||im.src;li.alt=im.alt;lb.hidden=false;lb.scrollTop=0;lb.scrollLeft=0;document.body.style.overflow='hidden';$('.x',lb).focus()})});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.className==='x')closeLb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)closeLb()});
+/* checklist (saved on this device only) */
+var KEY='pp27l-ten-v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var boxes=$$('#ck input');
+function paint(){var n=0;boxes.forEach(function(i){var on=!!st[i.dataset.k];i.checked=on;i.closest('li').classList.toggle('on',on);if(on)n++});$('#pb').style.width=(n*20)+'%';$('#pt').textContent=n+' of 5 done';$('#dn').hidden=n<5}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+boxes.forEach(function(i){i.addEventListener('change',function(){if(i.checked)st[i.dataset.k]=1;else delete st[i.dataset.k];save();paint()})});
+$('#rs').addEventListener('click',function(){st={};save();paint()});paint();
+/* pen colours */
+var PEN=[['Walnut','#4A3628'],['Chocolate','#3A2A1F'],['Caramel','#8A5A33'],['Clay','#9A6B43'],['Camel','#C4A484'],['Terracotta','#B7654A'],['Dusty rose','#C99A8B'],['Sand','#D9C7B0'],['Oat','#E7DFD2'],['Mocha','#6B5240'],['Olive','#7F8A63'],['Charcoal','#2F2A26']];
+var pen=$('#pen'),tt=$('#toast'),tm;
+PEN.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='sw';b.innerHTML='<i style="background:'+p[1]+'"></i><div><span>'+p[0]+'</span><em>'+p[1]+'</em></div>';
+ b.addEventListener('click',function(){
+  function ok(){tt.textContent=p[0]+' '+p[1]+' copied';tt.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){tt.classList.remove('on')},1600)}
+  function fb(){var a=document.createElement('textarea');a.value=p[1];a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p[1]).then(ok,fb);else fb();
+ });pen.appendChild(b)});
+})();
+</script>
+<script>
+/* Unlock the file buttons. The files on this site are encrypted. The key travels only in the link/QR inside START HERE (after the #), so it never reaches a server. */
+(function(){
+var msg=document.getElementById('fmsg'),KK='pp27l-k-v1',m=(location.hash||'').match(/[#&]k=([A-Za-z0-9_-]{22})(?:&|$)/),KEY=m?m[1]:'',cry=window.crypto&&window.crypto.subtle;
+if(KEY){try{localStorage.setItem(KK,KEY)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+else{try{KEY=localStorage.getItem(KK)||''}catch(e){}}
+var ETSY='<a href="https://www.etsy.com/your/purchases" target="_blank" rel="noopener">Etsy purchases</a>';
+function say(h,warn){msg.className='fmsg'+(warn?' warn':'');msg.innerHTML=h;msg.hidden=false;try{msg.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function load(url,onp){return fetch(url).then(function(r){if(!r.ok)throw new Error('http '+r.status);var tot=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader||!tot)return r.arrayBuffer();var rd=r.body.getReader(),got=0,parts=[];
+ return (function pump(){return rd.read().then(function(x){if(x.done){var out=new Uint8Array(got),o=0;parts.forEach(function(p){out.set(p,o);o+=p.length});return out.buffer}parts.push(x.value);got+=x.value.length;onp(Math.min(1,got/tot));return pump()})})()})}
+Array.prototype.forEach.call(document.querySelectorAll('a.file.go[data-f]'),function(a){a.addEventListener('click',function(ev){
+ ev.preventDefault();if(a.classList.contains('busy'))return;a.insertAdjacentElement('afterend',msg);
+ if(!KEY){say('To unlock these buttons, scan the QR code in your START HERE PDF again, or tap the link inside it. You can always get your files from '+ETSY+' too.',true);return}
+ if(!cry||!window.fetch||!window.Blob){say('This browser cannot unlock the files here. Please get them from '+ETSY+'.',true);return}
+ var name=a.getAttribute('data-f'),type=a.getAttribute('data-t'),bt=a.querySelector('.bt'),old=bt.textContent;a.classList.add('busy');bt.textContent='Preparing…';say('Preparing <b>'+name+'</b>… 0%');
+ load('files/'+name+'.enc',function(f){bt.textContent='Preparing… '+Math.round(f*100)+'%';msg.innerHTML='Preparing <b>'+name+'</b>… '+Math.round(f*100)+'%'})
+ .then(function(buf){return cry.importKey('raw',b64(KEY),{name:'AES-GCM'},false,['decrypt']).then(function(k){return cry.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},k,buf.slice(12))}).catch(function(){var e=new Error('key');e.key=1;throw e})})
+ .then(function(plain){var url=URL.createObjectURL(new Blob([plain],{type:type})),d=document.createElement('a');d.href=url;d.download=name;d.style.display='none';document.body.appendChild(d);d.click();setTimeout(function(){d.remove()},500);
+   say('Done! <b>'+name+'</b> is on its way to your device. Look in Downloads, or tap the notice at the top of the screen. Nothing happened? <a href="'+url+'" target="_blank" rel="noopener">View it here</a>.');setTimeout(function(){URL.revokeObjectURL(url)},15*60*1000)})
+ .catch(function(e){say(e&&e.key?'That link looks out of date. Please scan the QR code in your newest START HERE PDF again, or get your files from '+ETSY+'.':'Sorry, that did not work. Check your internet and try again, or get your files from '+ETSY+'.',true)})
+ .then(function(){a.classList.remove('busy');bt.textContent=old});
+})});
+})();
+</script>
+</body>
+</html>

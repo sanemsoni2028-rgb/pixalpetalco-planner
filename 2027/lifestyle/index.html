@@ -57,28 +57,24 @@ video{display:block;width:100%;aspect-ratio:1/1;border-radius:14px;background:#2
 .note{font-size:15px;color:var(--mute);margin:8px 0 0}
 /* files */
 .pick{position:relative;border:2px dashed var(--clay);border-radius:20px;padding:20px 12px 6px;margin:18px 0 14px;background:rgba(183,101,74,.05)}
-.pk{position:absolute;top:-14px;right:20px;background:var(--clay);color:#fff;font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;padding:8px 14px;border-radius:99px}
+.pk{position:absolute;top:-13px;left:18px;background:var(--bg);padding:0 10px;color:var(--clay);font:700 12px/22px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .file{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;margin:0 0 10px}
 .file strong{display:block;font-size:18px;line-height:1.25;color:var(--wal)}
 .file small{display:block;line-height:1.35}
 .lp{background:var(--wal);color:#fff;border-radius:9px;padding:9px 11px;font:700 15px/1 Inter,sans-serif;letter-spacing:.03em}
-.ty{font:700 11px/1 Inter,sans-serif;letter-spacing:.12em;background:var(--oat);color:var(--clay);border-radius:8px;padding:6px 9px;font-style:normal}
 .pick .file{margin-bottom:12px}
 a.file{color:inherit;text-decoration:none;font-weight:400}
-.opt,.go{cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;width:1px;height:1px}
-.rd{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--cam);background:#fff;position:relative;display:block}
-.opt.sel{border-color:var(--clay);background:#FBF0E6;box-shadow:0 6px 16px rgba(183,101,74,.18)}
-.opt.sel .rd{background:var(--clay);border-color:var(--clay)}
-.opt.sel .rd::after{content:"";position:absolute;left:9px;top:3px;width:8px;height:15px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:rotate(42deg)}
-.opt input:focus-visible~.rd{outline:3px solid var(--clay);outline-offset:3px}
-.opt:active,.go:active{background:#FBF0E6}
-.ch{flex:none;width:30px;height:30px;border-radius:50%;background:var(--oat);color:var(--wal);text-align:center;font:700 22px/28px Inter,sans-serif;font-style:normal}
-.pickmsg{margin:2px 6px 14px;font-weight:600;font-size:16px;line-height:1.45;color:var(--clay)}
-.pickmsg b{color:var(--wal)}
+.go{cursor:pointer;grid-template-columns:auto 1fr;transition:border-color .2s,background .2s,box-shadow .2s}
+.go:hover{border-color:var(--clay)}
+.go:active{background:#FBF0E6}
+.info{grid-template-columns:auto 1fr}
+.bt{grid-column:1/-1;text-align:center;background:var(--clay);color:#fff;border-radius:99px;padding:14px 18px;font:700 16px/1 Inter,sans-serif;letter-spacing:.02em;font-style:normal;box-shadow:0 4px 10px rgba(183,101,74,.28)}
+@media(min-width:560px){.go{grid-template-columns:auto 1fr auto}.bt{grid-column:auto;padding:13px 22px}}
 .tip{margin:12px 0 0;font-size:15px;color:var(--mute)}
-.hl{font-weight:700;color:var(--wal)}
+.fmsg{margin:12px 0;padding:13px 15px;border-radius:14px;font-size:16px;line-height:1.5;background:#EEF1E2;border:1.5px solid #C9D3B0;color:var(--wal)}
+.fmsg.warn{background:#FBF0E6;border-color:#E3C3AE}
+.fmsg a{color:var(--clay);font-weight:700}
+.go.busy{opacity:.7;pointer-events:none}
 /* numbered steps */
 .steps{list-style:none;padding:0;margin:12px 0;counter-reset:s}
 .steps li{counter-increment:s;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 14px 64px;margin:10px 0}
@@ -186,17 +182,30 @@ footer p{font-size:14px;color:var(--mute);max-width:34em;margin:12px auto 0}
 <body>
 
 <nav class="nav" aria-label="Sections"><div class="navin">
-<a href="#watch">Video</a><a href="#files">Files</a><a href="#import">Import</a><a href="#travel">Travel</a><a href="#weeks">Weeks</a><a href="#stickers">Stickers</a><a href="#ten">10 min</a><a href="#faq">FAQ</a><a href="#help">Help</a>
+<a href="#files">Files</a><a href="#watch">Video</a><a href="#import">Import</a><a href="#travel">Travel</a><a href="#weeks">Weeks</a><a href="#stickers">Stickers</a><a href="#ten">10 min</a><a href="#faq">FAQ</a><a href="#help">Help</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
 <div class="eb">PixalPetalCo · Start here</div>
 <h1>Your 2027 <em>Lifestyle</em> Planner</h1>
 <p class="lead">Welcome, and thank you! Watch the short video, then follow the steps below. Your planner is the PDF you downloaded from Etsy. There is nothing to sign up for.</p>
-<p class="tip">Tip: the round buttons at the top jump to any part of this page. Anything with a <b>+</b> or <b>›</b> opens when you tap it.</p>
+<p class="tip">Tip: the round buttons at the top jump to any part of this page. Anything with a <b>+</b> or a button opens when you tap it.</p>
 </div></header>
 
 <main>
+
+<section id="files"><div class="wrap">
+<h2 class="tag">Your 4 files</h2>
+<h3 class="ttl">What comes with your order</h3>
+<p class="small">Choose the Sunday or the Monday planner. They have the same pages.</p>
+<div class="pick"><span class="pk">Pick one</span>
+<div class="file info"><b class="lp">LP-1</b><span class="tx"><strong>Sunday planner</strong><small>PDF · Weeks start on Sunday</small></span></div>
+<div class="file info"><b class="lp">LP-2</b><span class="tx"><strong>Monday planner</strong><small>PDF · Weeks start on Monday</small></span></div>
+</div>
+<div class="file info"><b class="lp">LP-3</b><span class="tx"><strong>Widgets + stickers</strong><small>ZIP · Inserts, widgets and 400+ stickers</small></span></div>
+<div class="file info"><b class="lp">LP-4</b><span class="tx"><strong>Start guide</strong><small>PDF · The guide that has the QR code</small></span></div>
+<p class="small">Your files download from your Etsy order. This page is the setup guide that goes with them.</p>
+</div></section>
 
 <section id="watch"><div class="wrap">
 <h2 class="tag">Watch · about 80 seconds</h2>
@@ -217,26 +226,13 @@ Your browser cannot play this video. <a href="assets/lifestyle-setup-guide.mp4">
 <p class="note">Every step is written on the screen, so sound is optional. Video not playing? <a href="assets/lifestyle-setup-guide.mp4">Open it directly</a>.</p>
 </div></section>
 
-<section id="files"><div class="wrap">
-<h2 class="tag">Your 4 files</h2>
-<h3 class="ttl">Pick one planner, keep the rest</h3>
-<p class="small">Tap the planner you will use. You only need one of the two.</p>
-<div class="pick" role="radiogroup" aria-label="Choose your planner"><span class="pk">PICK ONE</span>
-<label class="file opt"><input type="radio" name="pick" value="LP-1" data-name="Sunday planner"><b class="lp">LP-1</b><span class="tx"><strong>Sunday planner</strong><small>PDF · Weeks start on Sunday</small></span><i class="rd" aria-hidden="true"></i></label>
-<label class="file opt"><input type="radio" name="pick" value="LP-2" data-name="Monday planner"><b class="lp">LP-2</b><span class="tx"><strong>Monday planner</strong><small>PDF · Weeks start on Monday</small></span><i class="rd" aria-hidden="true"></i></label>
-<p class="pickmsg" id="pickmsg" hidden></p>
-</div>
-<a class="file go" href="#stickers"><b class="lp">LP-3</b><span class="tx"><strong>Widgets + stickers</strong><small>ZIP · Inserts, widgets and 400+ stickers. Tap to see how to use them.</small></span><i class="ch" aria-hidden="true">›</i></a>
-<a class="file go" href="#watch"><b class="lp">LP-4</b><span class="tx"><strong>Start guide</strong><small>PDF · The QR code in it brought you here. Tap to watch the video.</small></span><i class="ch" aria-hidden="true">›</i></a>
-<p class="small">The Sunday and Monday planners have the same pages. Choose the one that matches how you like your week.</p>
-</div></section>
 
 <section id="import"><div class="wrap">
 <h2 class="tag">Step 1 · Get your file</h2>
 <h3 class="ttl">Import it into your PDF app</h3>
 <p class="small">Tap a step to open more help.</p>
 <div class="stps">
-<details class="stp"><summary><b>Download</b><span>Get <span class="hl" id="gf">LP-1 or LP-2</span> from your Etsy Purchases page onto your iPad or tablet. Choose <u>Save to Files</u>.</span></summary>
+<details class="stp"><summary><b>Download</b><span>Get <b>LP-1</b> or <b>LP-2</b> from your Etsy Purchases page onto your iPad or tablet. Choose <u>Save to Files</u>.</span></summary>
 <div class="more"><p>Open Etsy, go to <u>Purchases and reviews</u>, find this order and tap <u>Download files</u>.</p><p>When your device asks where to save, choose <u>Save to Files</u> and pick a folder you can find again, such as Downloads.</p><p>Downloading on a computer? Send the files to your tablet with AirDrop, email or cloud storage.</p></div></details>
 <details class="stp"><summary><b>Import</b><span>Open GoodNotes, tap <u>+</u>, then <u>Import</u>, and choose the PDF. It opens as a notebook with every page.</span></summary>
 <div class="more"><p>In GoodNotes, tap <u>+</u> on the Documents screen, choose <u>Import</u>, then pick the PDF from the Files app.</p><p>Give it a few seconds. The planner is a big file (about 9 MB, 791 pages) and needs a moment to open.</p><p>Using another app? Use its Import or Open option, then tap a month tab to check that links work.</p></div></details>
@@ -386,12 +382,6 @@ function closeLb(){lb.hidden=true;li.removeAttribute('src');document.body.style.
 $$('.sl img,.three img').forEach(function(im){im.addEventListener('click',function(){li.src=im.currentSrc||im.src;li.alt=im.alt;lb.hidden=false;lb.scrollTop=0;lb.scrollLeft=0;document.body.style.overflow='hidden';$('.x',lb).focus()})});
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.className==='x')closeLb()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)closeLb()});
-/* pick your planner (saved on this device only) */
-var PK='pp27l-pick-v1',pickIn=$$('input[name=pick]'),pm=$('#pickmsg'),gf=$('#gf');
-function paintPick(v){var sel=pickIn.filter(function(x){return x.value===v})[0];pickIn.forEach(function(i){i.checked=(i===sel);i.closest('label').classList.toggle('sel',i===sel)});
- if(sel){pm.innerHTML='Lovely! You picked <b>'+sel.value+'</b>, the '+sel.dataset.name+'. Use this one in Step 1 below.';pm.hidden=false;gf.textContent=sel.value+' ('+sel.dataset.name+')'}else{pm.hidden=true;gf.textContent='LP-1 or LP-2'}}
-var pv='';try{pv=localStorage.getItem(PK)||''}catch(e){}paintPick(pv);
-pickIn.forEach(function(i){i.addEventListener('change',function(){try{localStorage.setItem(PK,i.value)}catch(e){}paintPick(i.value)})});
 /* checklist (saved on this device only) */
 var KEY='pp27l-ten-v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 var boxes=$$('#ck input');
