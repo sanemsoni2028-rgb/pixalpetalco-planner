@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Quick view · 2027 Lifestyle Planner · PixalPetalCo</title>
+<link rel="stylesheet" href="pdfjs/pdf_viewer.css">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(../assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Playfair;font-style:italic;font-weight:600;font-display:swap;src:url(../assets/fonts/playfair-display-latin-600-italic.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#E6DAC5;color:#4A3426;font:400 15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+.top{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#F5EDE0;border-bottom:1px solid #DCCBB0}
+.back{order:1}
+.top h1{order:2;flex:1;min-width:0;margin:0;font:italic 600 20px/1.15 Playfair,Georgia,serif;color:#8A5A33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zm{order:3;display:flex;gap:6px}
+.nv{order:4;flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nv::-webkit-scrollbar{display:none}
+.btn,.nv button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-family:Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #B8664A;background:#fff;color:#B8664A;font-weight:700;font-size:16px;line-height:1}
+.btn:active{background:#B8664A;color:#fff}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.nv button{flex:none;min-height:40px;padding:0 15px;border:0;background:#E9DCC6;color:#4A3426;font-weight:600;font-size:14.5px;line-height:1}
+.nv button:active{background:#D8C6A8}
+.nv button.on{background:#4A3426;color:#fff}
+#stage{position:relative;flex:1 1 auto;min-height:0}
+#vc{position:absolute;inset:0;overflow:auto;background:#D9CBB4;-webkit-overflow-scrolling:touch}
+#v.pdfViewer .page{margin:8px auto;border:0;box-shadow:0 2px 14px rgba(74,52,38,.25);background:#fff}
+.bot{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 10px;background:#F5EDE0;border-top:1px solid #DCCBB0}
+.pn{min-width:120px;text-align:center;font-weight:600;font-size:14.5px}
+.tip{flex:none;margin:0;padding:6px 14px 9px;background:#F5EDE0;font-size:12.5px;line-height:1.45;color:#6B5645;text-align:center}
+.tip b{color:#4A3426}
+.rot{display:none}
+body:not(.ready) .bot,body:not(.ready) .zm,body:not(.ready) .nv{visibility:hidden}
+.lg{display:inline}.sm{display:none}
+@media (max-width:430px){.lg{display:none}.sm{display:inline}}
+@media (orientation:portrait) and (max-width:700px){.rot{display:inline}}
+.ov{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(230,218,197,.96)}
+.ov[hidden]{display:none}
+.ovc{width:100%;max-width:420px;padding:24px 20px;text-align:center;background:#fff;border:1px solid #DCCBB0;border-radius:22px;box-shadow:0 12px 32px rgba(74,52,38,.14)}
+.ovc h2{margin:0 0 8px;font:italic 600 26px/1.2 Playfair,Georgia,serif;color:#8A5A33}
+.ovc p{margin:6px 0;font-size:16px;line-height:1.5}
+.ovc .sm{font-size:13.5px;color:#6B5645}
+.ovc a{color:#B8664A;font-weight:700}
+.pb{height:9px;margin:16px 0 6px;border-radius:999px;background:#EADFCB;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:#B8664A;transition:width .25s}
+@media (max-height:480px){
+ .top{flex-wrap:nowrap;padding:5px 8px;gap:6px}
+ .top h1{display:none}
+ .nv{order:2;flex:1 1 0;min-width:0;padding:0}
+ .zm{order:3}
+ .btn{min-height:38px;min-width:38px;padding:0 11px;font-size:15px}
+ .nv button{min-height:34px;padding:0 12px;font-size:13.5px}
+ .bot,.tip{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="btn back" href="../" id="back">‹ Files</a>
+ <h1 id="ttl">Quick view</h1>
+ <div class="zm"><button class="btn" id="zo" type="button" aria-label="Zoom out">−</button><button class="btn" id="zi" type="button" aria-label="Zoom in">+</button><button class="btn" id="fit" type="button">Fit</button></div>
+ <nav class="nv" id="nv" aria-label="Jump to a page"></nav>
+</header>
+<main id="stage">
+ <div id="vc"><div id="v" class="pdfViewer"></div></div>
+ <div class="ov" id="ov"><div class="ovc" id="ovc"><h2>Opening your planner</h2><p>One moment…</p></div></div>
+</main>
+<div class="bot"><button class="btn" id="pv" type="button" aria-label="Previous page">‹ Prev</button><span class="pn" id="pn">Page 1</span><button class="btn" id="nx" type="button" aria-label="Next page">Next ›</button></div>
+<p class="tip"><span class="rot"><b>Tip:</b> turn your phone sideways for a bigger view. </span>Quick view is for looking around and trying the tabs. To write with a pen, import the PDF into GoodNotes, Notability, Noteshelf or Xodo.</p>
+<noscript><div class="ov"><div class="ovc"><h2>JavaScript is off</h2><p>Quick view needs JavaScript. Please turn it on, or import your planner PDF into GoodNotes, Notability, Noteshelf or Xodo.</p></div></div></noscript>
+<script type="module">
+(async function () {
+  var NAV = [{"l":"Cover","p":1},{"l":"Home","p":2},{"l":"Jan","p":22},{"l":"Feb","p":33},{"l":"Mar","p":44},{"l":"Apr","p":55},{"l":"May","p":66},{"l":"Jun","p":77},{"l":"Jul","p":88},{"l":"Aug","p":99},{"l":"Sep","p":110},{"l":"Oct","p":121},{"l":"Nov","p":132},{"l":"Dec","p":143},{"l":"Year","p":6},{"l":"Goals","p":9},{"l":"Weeks","p":8},{"l":"Templates","p":678},{"l":"Examples","p":780},{"l":"Notes","p":760},{"l":"Index","p":790}];
+  var FILES = { 'LP-1-Sunday-2027.pdf': 'Sunday planner', 'LP-2-Monday-2027.pdf': 'Monday planner' };
+  var KK = 'pp27l-k-v1', cry = window.crypto && window.crypto.subtle;
+  function $(id) { return document.getElementById(id); }
+  var ov = $('ov'), ovc = $('ovc');
+  function say(title, html, bar) {
+    ovc.innerHTML = '<h2>' + title + '</h2><p>' + html + '</p>' + (bar ? '<div class="pb"><i id="pb"></i></div><p class="sm" id="pl"></p>' : '');
+    ov.hidden = false;
+  }
+  function prog(p, txt) { var b = $('pb'), l = $('pl'); if (b) b.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; if (l) l.textContent = txt || ''; }
+  var ETSY = '<a href="https://www.etsy.com/your/purchases">Etsy purchases</a>';
+
+  var q = new URLSearchParams(location.search), f = q.get('f') || '', startPage = parseInt(q.get('p') || '1', 10) || 1;
+  if (!Object.prototype.hasOwnProperty.call(FILES, f)) { say('Quick view', 'Please open Quick view from the <b>Your 4 files</b> part of your START HERE page.<br><br><a href="../">Go to your files</a>'); return; }
+  $('ttl').innerHTML = '<span class="lg">' + FILES[f] + '</span><span class="sm">' + FILES[f].split(' ')[0] + '</span>';
+
+  /* big, easy jump buttons (the tabs inside the planner work too) */
+  var nv = $('nv'), chipEls = [];
+  NAV.forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = n.l; b.dataset.p = n.p; nv.appendChild(b); chipEls.push(b); });
+
+  if (!cry) { say('Quick view', 'This browser cannot unlock your file. Please try Chrome or Safari, or import the PDF into GoodNotes, Notability, Noteshelf or Xodo.'); return; }
+
+  /* the key comes from the START HERE link (after the #) or from this device */
+  var KEY = '', m = (location.hash || '').match(/[#&]k=([A-Za-z0-9_-]{22})(?:&|$)/);
+  if (m) { KEY = m[1]; try { localStorage.setItem(KK, KEY); } catch (e) {} try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  else { try { KEY = localStorage.getItem(KK) || ''; } catch (e) {} }
+  if (!/^[A-Za-z0-9_-]{22}$/.test(KEY)) { say('Please scan your START HERE QR', 'To open Quick view, scan the QR code in your START HERE PDF once. Or open it from ' + ETSY + '.<br><br><a href="../">Go to your files</a>'); return; }
+
+  function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
+  say('Opening your planner', 'Getting your file…', true); prog(0.02, '');
+  var buf;
+  try {
+    var r = await fetch('../files/' + f + '.enc');
+    if (!r.ok) throw new Error('http ' + r.status);
+    var total = +r.headers.get('content-length') || 0;
+    if (r.body && r.body.getReader) {
+      var rd = r.body.getReader(), parts = [], got = 0;
+      for (;;) { var x = await rd.read(); if (x.done) break; parts.push(x.value); got += x.value.length; prog(total ? 0.05 + 0.8 * got / total : 0.3, total ? Math.round(got / 1048576 * 10) / 10 + ' of ' + Math.round(total / 1048576 * 10) / 10 + ' MB' : ''); }
+      var all = new Uint8Array(got), o = 0; parts.forEach(function (p) { all.set(p, o); o += p.length; }); buf = all.buffer;
+    } else { buf = await r.arrayBuffer(); }
+  } catch (e) { say('Could not load your file', 'Please check your internet connection and <a href="">try again</a>.'); return; }
+  var plain;
+  try {
+    prog(0.9, 'Unlocking…');
+    var k = await cry.importKey('raw', b64u(KEY), { name: 'AES-GCM' }, false, ['decrypt']);
+    plain = await cry.decrypt({ name: 'AES-GCM', iv: new Uint8Array(buf, 0, 12) }, k, buf.slice(12));
+  } catch (e) { say('That link looks out of date', 'Please scan the QR code in your newest START HERE PDF again, or message me on Etsy and I will help.<br><br><a href="../">Go to your files</a>'); return; }
+
+  prog(0.95, 'Opening…');
+  try {
+    if (!Promise.withResolvers) Promise.withResolvers = function () { var a, b, p = new Promise(function (res, rej) { a = res; b = rej; }); return { promise: p, resolve: a, reject: b }; };
+    var pdfjsLib = await import('./pdfjs/pdf.min.js');
+    globalThis.pdfjsLib = pdfjsLib;
+    var V = await import('./pdfjs/pdf_viewer.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.js', import.meta.url).href;
+
+    var eventBus = new V.EventBus();
+    var linkService = new V.PDFLinkService({ eventBus: eventBus, externalLinkTarget: V.LinkTarget.BLANK, externalLinkRel: 'noopener noreferrer' });
+    var viewer = new V.PDFViewer({ container: $('vc'), viewer: $('v'), eventBus: eventBus, linkService: linkService, textLayerMode: 0, annotationMode: 1, removePageBorders: true, maxCanvasPixels: 16777216 });
+    linkService.setViewer(viewer);
+    window.pp27view = viewer;                       /* handy for testing */
+
+    var manual = false, total = 0, shown = false;
+    function label() { var n = viewer.currentPageNumber; $('pn').textContent = 'Page ' + n + ' of ' + total; $('pv').disabled = n <= 1; $('nx').disabled = n >= total; chipEls.forEach(function (c) { c.classList.toggle('on', +c.dataset.p === n); }); }
+    function fit() { manual = false; viewer.currentScaleValue = 'page-fit'; }
+    eventBus.on('pagesinit', function () { total = viewer.pagesCount; viewer.scrollMode = V.ScrollMode.PAGE; fit(); viewer.currentPageNumber = Math.max(1, Math.min(total, startPage)); label(); });
+    eventBus.on('pagechanging', function () { label(); var c = $('vc'); c.scrollTop = 0; });
+    eventBus.on('pagerendered', function () { if (!shown) { shown = true; ov.hidden = true; document.body.classList.add('ready'); } });
+
+    var task = pdfjsLib.getDocument({ data: new Uint8Array(plain), isEvalSupported: false, enableXfa: false });
+    var doc = await task.promise;
+    viewer.setDocument(doc); linkService.setDocument(doc, null);
+
+    chipEls.forEach(function (c) { c.addEventListener('click', function () { viewer.currentPageNumber = +c.dataset.p; }); });
+    $('pv').addEventListener('click', function () { viewer.previousPage(); });
+    $('nx').addEventListener('click', function () { viewer.nextPage(); });
+    function zoom(mul) { manual = true; viewer.currentScale = Math.max(0.25, Math.min(4, viewer.currentScale * mul)); }
+    $('zi').addEventListener('click', function () { zoom(1.25); });
+    $('zo').addEventListener('click', function () { zoom(0.8); });
+    $('fit').addEventListener('click', fit);
+    window.addEventListener('keydown', function (e) { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') viewer.nextPage(); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') viewer.previousPage(); else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(0.8); });
+    var rt; function onsize() { clearTimeout(rt); rt = setTimeout(function () { if (!manual && viewer.pdfDocument) viewer.currentScaleValue = 'page-fit'; }, 120); }
+    window.addEventListener('resize', onsize); window.addEventListener('orientationchange', onsize);
+    setTimeout(function () { if (!shown) { say('Still opening…', 'Large planners can take a few seconds on a phone. If nothing appears, tap <b>Files</b> and use <b>Download PDF</b> instead.'); } }, 15000);
+  } catch (e) {
+    console.error(e);
+    say('Quick view could not start', 'Your browser may be too old for Quick view. Please use <b>Download PDF</b> on your files page and import the PDF into GoodNotes, Notability, Noteshelf or Xodo.<br><br><a href="../">Go to your files</a>');
+  }
+})();
+</script>
+</body>
+</html>

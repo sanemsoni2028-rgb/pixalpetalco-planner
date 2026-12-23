@@ -1,0 +1,1 @@
+PDF.js (Mozilla) 6.5.438, Apache-2.0, legacy build, files copied unchanged from the npm package "pdfjs-dist" (only the sourceMappingURL comment lines were removed and .mjs renamed to .js so every web server sends a JavaScript type). Used by the Quick view page (view.html).
