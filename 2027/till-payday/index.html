@@ -1251,7 +1251,20 @@ const Game = (() => {
 
   /* ---------- debt monsters ---------- */
   const MONSTERS = [['invader', 'Byte'], ['ogre', 'Grumble'], ['octopus', 'Grabby'], ['dragon', 'Blaze'], ['ghost', 'Lurk'], ['dino', 'Chomp']];
-  const monsterFor = (debt) => { let h = 0; for (const ch of String(debt.id)) h = (h * 31 + ch.charCodeAt(0)) % 9973; return MONSTERS[h % MONSTERS.length]; };
+  /* a debt's id picks its monster; if that one is taken by an earlier debt, the next free one is used */
+  const monstersFor = (debts) => {
+    const faces = new Map(), taken = new Set();
+    for (const debt of debts) {
+      let i = 0;
+      for (const ch of String(debt.id)) i = (i * 31 + ch.charCodeAt(0)) % 9973;
+      i %= MONSTERS.length;
+      if (taken.size === MONSTERS.length) taken.clear();
+      while (taken.has(i)) i = (i + 1) % MONSTERS.length;
+      taken.add(i);
+      faces.set(debt.id, MONSTERS[i]);
+    }
+    return faces;
+  };
 
   /* ---------- daily quests ---------- */
   const AUTO = [
@@ -1396,7 +1409,7 @@ const Game = (() => {
     return fun;
   };
 
-  return { BUDDIES, TITLES, levelOf, xpOf, rng, shuffle, SCRATCH, scratchAmounts, WHEEL, MISSIONS, bingoCard, bingoLines, LINES, TRIPS, MILESTONES, MONSTERS, monsterFor, questsFor, questDone, saved, gameSum, challengeSum, noSpend, streak, BADGES, newBadges, blank, clean, sample };
+  return { BUDDIES, TITLES, levelOf, xpOf, rng, shuffle, SCRATCH, scratchAmounts, WHEEL, MISSIONS, bingoCard, bingoLines, LINES, TRIPS, MILESTONES, MONSTERS, monstersFor, questsFor, questDone, saved, gameSum, challengeSum, noSpend, streak, BADGES, newBadges, blank, clean, sample };
 })();
 if (typeof module !== 'undefined') module.exports = Game;
 
@@ -2196,8 +2209,8 @@ const Views = (() => {
   };
   /* each debt is a monster; its health is what you still owe */
   const health = new Map();
-  const monster = (today, d) => {
-    const [face, nick] = Game.monsterFor(d.debt), dead = d.owed <= 0.004;
+  const monster = (today, d, faces) => {
+    const [face, nick] = faces.get(d.debt.id), dead = d.owed <= 0.004;
     const hp = d.debt.balance ? Math.max(0, Math.min(1, d.owed / d.debt.balance)) : 0;
     const before = health.get(d.debt.id), damage = before !== undefined && before - d.owed > 0.004 ? before - d.owed : 0;
     health.set(d.debt.id, d.owed);
@@ -2221,6 +2234,7 @@ const Views = (() => {
     const p = E.debtPlan(state, today);
     const free = !state.debts.length ? '–' : p.owed <= 0.004 ? 'Today!' : p.tooLong ? 'Over 20 years' : monthName(E.addMonths(today, p.months), true);
     const items = [...p.list].sort((a, b) => (a.order || 99) - (b.order || 99));
+    const faces = Game.monstersFor(state.debts);
     return `<div class="page">
       ${head('Debt payoff', 'Snowball or avalanche', `<button class="btn small primary" data-act="new-debt">${icon('plus')}Add debt</button>`)}
       ${!state.debts.length ? card('', empty('seedling', 'No debts listed', 'Add a balance, rate and minimum to see your debt-free date.', '<button class="btn primary" data-act="new-debt">Add a debt</button>')) : `
@@ -2232,7 +2246,7 @@ const Views = (() => {
           <label class="field">Extra payment every month<input type="number" inputmode="decimal" step="any" min="0" value="${state.extra ?? ''}" placeholder="0" data-change="extra"></label>`)}
         ${card('Total owed over time', areaChart(p.series, E.monthStart(today)) || '<p class="muted pad">Nothing owed.</p>')}
       </div><div class="col">
-        ${card('Your debt monsters', `<ul class="monsters">${items.map((d) => monster(today, d)).join('')}</ul><p class="hint">Every payment you log hits its monster. Beat them in payoff order.</p>`)}
+        ${card('Your debt monsters', `<ul class="monsters">${items.map((d) => monster(today, d, faces)).join('')}</ul><p class="hint">Every payment you log hits its monster. Beat them in payoff order.</p>`)}
       </div></div>
       <p class="hint">An estimate that assumes fixed rates, monthly interest and the same total payment every month. Your lender’s figures may differ.</p>`}
     </div>`;

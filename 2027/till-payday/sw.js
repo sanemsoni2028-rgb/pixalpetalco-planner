@@ -1,7 +1,7 @@
 /* Keeps the planner working offline. Only ever touches caches whose name starts with "tillpayday-",
    because other apps on the same website have caches of their own. */
 const PREFIX = 'tillpayday-';
-const CACHE = `${PREFIX}d7e0d726c7`;
+const CACHE = `${PREFIX}878d9fc8a8`;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
