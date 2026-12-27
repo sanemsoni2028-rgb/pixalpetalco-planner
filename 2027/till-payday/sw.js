@@ -1,7 +1,7 @@
 /* Keeps the planner working offline. Only ever touches caches whose name starts with "tillpayday-",
    because other apps on the same website have caches of their own. */
 const PREFIX = 'tillpayday-';
-const CACHE = `${PREFIX}5aa9ed1a86`;
+const CACHE = `${PREFIX}08f6bb76a8`;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -17,6 +17,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  /* the extra downloads in files/ are not part of the app: let the browser fetch them itself */
+  if (request.url.startsWith(new URL('files/', self.registration.scope).href)) return;
   const fromCache = () => caches.open(CACHE).then((cache) => cache.match(request.mode === 'navigate' ? 'index.html' : request, { ignoreSearch: true }));
   if (request.mode !== 'navigate') {
     event.respondWith(fromCache().then((hit) => hit || fetch(request)));
