@@ -5856,14 +5856,14 @@ XI.ps.onReady = f => { if (XI.ps.ready) f(); else XI.ps.cbs.push(f); };
 /* the picture of a record as a URL (own photo first, then the sample key), or '' */
 XI.photoUrl = rec => {
   if (!rec) return ''; if (XI.ps.cache[rec.id]) return XI.ps.cache[rec.id];
-  if (rec.src && typeof IDO_PHOTO === 'function') { try { const u = String(IDO_PHOTO(rec.src) || ''); return /^\s*<svg/i.test(u) ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(u) : u; } catch (e) { return ''; } }
+  if (rec.src && /^[A-Z]\d\d$/.test(rec.src) && typeof IDO_PHOTO === 'function') { try { const u = String(IDO_PHOTO(rec.src) || ''); return /^\s*<svg/i.test(u) ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(u) : u; } catch (e) { return ''; } }
   return '';
 };
 /* XI.photo(rec, { cls, label, icon }) -> a picture box (never an empty box: a soft tinted placeholder with an icon while there is no picture) */
 XI.photo = (rec, o = {}) => `<span class="ido-ph ${o.cls || ''}" data-ph="${esc(rec ? rec.id : '')}" role="img" aria-label="${esc(o.label || 'Photo')}">${ic(o.icon || 'ido_mood')}</span>`;
 XI.paintPhotos = () => $$('.ido-ph[data-ph]').forEach(el => {
   if (el.dataset.done === '1') return; const rec = { id: el.dataset.ph, src: '' }; const found = ['mb', 'fd', 'dc', 'vn', 'vq', 'vb', 'pa', 'gf', 'pm', 'at', 'hm'].map(s => (S[s] || []).find(r => r.id === rec.id)).find(Boolean);
-  if (found) rec.src = found.src || found.ps || '';
+  if (found) rec.src = [found.src, found.ps].find(v => /^[A-Z]\d\d$/.test(v || '')) || '';   /* decor keeps its shop in .src and its sample photo key in .ps */
   const u = XI.photoUrl(rec); if (u) { el.style.backgroundImage = `url("${u.replace(/"/g, '%22')}")`; el.classList.add('has'); el.dataset.done = '1'; } else if (!XI.ps.ready) XI.ps.onReady(XI.paintPhotos);
 });
 /* pick, shrink and keep a photo for a record: XI.photoPick(store, id, () => render(true)) */
