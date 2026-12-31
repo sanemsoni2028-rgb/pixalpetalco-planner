@@ -1689,6 +1689,8 @@ html.gl-gs-lock #modal{z-index:92}html.gl-gs-lock #toasts{z-index:93}
 @media(prefers-reduced-motion:reduce){.gl-gs-fi,.gl-gs-mi,.gl-gs-fs .gl-gs-garden{transition:none}}
 [data-motion=reduce] .gl-gs-fi,[data-motion=reduce] .gl-gs-mi{transition:none}
 @media print{#gl-gs{display:none!important}}
+/* the stage must be full width: it shares the class name with the settings search box (.gl-gs, max-width 340px) */
+#gl-gs{max-width:none}
 
 /* GOAL-READY */
 /* x-s5-rew.css · stream s5 · Rewards (.gl-rew-*) */
